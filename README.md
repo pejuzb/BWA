@@ -18,7 +18,7 @@ this package runs on your Mac and gives you a dashboard plus a few terminal comm
 
    ```sh
    cd bwa
-   uv sync
+   make install
    ```
 
 3. Create a key pair for Snowflake (skip if you already have one). Keep the key outside the repo:
@@ -79,9 +79,13 @@ Settings can be changed with environment variables:
 ## Development
 
 ```sh
-uv run pytest            # unit tests, use an in-memory DuckDB, no Snowflake needed
-uv run ruff check .      # lint
-uv run ruff format .     # format
+make help      # list commands
+make install   # uv sync
+make test      # unit tests, in-memory DuckDB, no Snowflake needed
+make lint      # ruff check + format check
+make format    # auto-format and fix lint issues
+make check     # lint + test, same as CI
+make ui        # open the dashboard
 ```
 
 Layout:
