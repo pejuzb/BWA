@@ -1,0 +1,45 @@
+[project]
+name = "budget"
+version = "0.1.0"
+description = "Personal budget app: Snowflake-backed reports and loading, run locally."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "altair>=5.4",
+    "pandas>=2.2",
+    "plotly>=5.24",
+    "snowflake-connector-python>=3.12",
+    "streamlit>=1.40",
+    "typer>=0.12",
+]
+
+[project.scripts]
+budget = "budget.cli:app"
+
+[dependency-groups]
+dev = [
+    "duckdb>=1.1",
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/budget"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+# The old Azure app is kept untouched until it is decommissioned.
+extend-exclude = ["admin", "respond", "request", "app.py", "streamlit_app.py", "settings.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: needs a real Snowflake connection (run with -m integration)"]
+addopts = "-m 'not integration'"
